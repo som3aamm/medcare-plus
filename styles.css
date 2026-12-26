@@ -11,3 +11,55 @@
 @media(max-width:1000px){.container{width:min(100% - 50px,1200px)}.nav{height:80px}.menu{gap:16px}.menu a{font-size:12px}.hero{min-height:720px}.hero h1{font-size:clamp(72px,11vw,128px)}.grid-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.story{gap:35px}.story-visual{min-height:530px}.story-title{font-size:70px}.theme-auto .hero h1,.theme-shazly .hero h1{font-size:clamp(80px,12vw,148px)}}
 @media(max-width:720px){.container{width:calc(100% - 38px)}.nav{height:72px}.brand-text{font-size:23px}.brand-img{height:55px;width:75px}.brand-mark{height:40px;width:40px}.nav-right>.btn{display:none}.hamburger{display:flex}.menu{display:none;position:absolute;top:73px;left:0;right:0;padding:20px;flex-direction:column;align-items:stretch;background:#101418f9;backdrop-filter:blur(18px);border-bottom:1px solid #fff3}.menu.open{display:flex}.menu a{font-size:16px;color:#fff!important;padding:10px}.hero{height:auto;min-height:760px;max-height:none;align-items:center}.hero-grid{display:block;padding-top:100px;padding-bottom:115px}.hero h1,.theme-shazly .hero h1,.theme-auto .hero h1,.theme-clinic .hero h1,.theme-logistics .hero h1{font-size:clamp(70px,17vw,126px);margin:22px 0}.hero-description{font-size:16px;line-height:1.9}.hero-side{display:none}.hero-footer{bottom:25px}.hero-count{font-size:44px}.section{padding:80px 0}.section-head{display:block;margin-bottom:30px}.section-head h2{font-size:clamp(54px,13vw,78px)}.lead{font-size:15px}.grid-cards{grid-template-columns:1fr;gap:18px}.card-image,.theme-shazly .card-image{height:300px}.story{grid-template-columns:1fr;gap:20px}.story-visual{min-height:390px}.story-content{padding-top:10px}.story-title{font-size:clamp(58px,12vw,85px)}.story-content p{font-size:16px}.metrics{gap:10px}.metric b{font-size:18px}.statement{padding:70px 0}.statement h2{font-size:clamp(67px,14vw,100px)}.statement .round{width:65px;height:65px;font-size:40px}.services{grid-template-columns:1fr;gap:4px}.contact{padding:85px 0 60px}.contact h2{font-size:70px}.modal{padding:15px}.modal-content{display:block;max-height:90vh;overflow:auto}.modal-content img{height:260px}.modal-copy{padding:30px}.modal-copy h3{font-size:48px}.hero-actions .btn{padding:15px 18px}.floating-contact{bottom:16px;right:15px;width:50px;height:50px}.theme-dining .hero h1{font-size:clamp(70px,15vw,120px)}.theme-estate .filter{color:var(--text)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+/* Keep display type inside the available space in either direction. */
+.hero {height:auto;min-height:100svh;max-height:none}
+.hero .hero-grid {padding-block:125px 145px}
+.hero-grid>div:first-child {min-width:0;max-width:100%}
+.hero:after {background:linear-gradient(180deg,#05090d99,transparent 35%,#05090d80 85%,#05090dc9)}
+html[dir=rtl] .hero .hero-photo {background-image:linear-gradient(270deg,#060d13e0,#060d1385 51%,#060d1320),var(--hero)}
+html[dir=rtl] .theme-dining .hero .hero-photo {background-image:linear-gradient(#150e0980,#150e09b0),var(--hero)}
+.hero h1 {line-height:.89}
+html[dir=rtl] .hero h1 {text-align:right}
+html[dir=rtl] .theme-dining .hero h1 {text-align:center}
+.hero h1.reveal {font-size:clamp(48px,min(10vw,14vh),145px)}
+.theme-auto .hero h1.reveal {font-size:clamp(44px,min(9vw,13vh),130px)}
+.hero .hero-footer {bottom:32px;direction:ltr;padding-inline-end:66px}
+.hero .hero-count {direction:ltr}
+.theme-clinic .hero .accent,.theme-clinic .hero .eyebrow,.theme-clinic .hero-count,.theme-clinic header .brand-mark,.theme-clinic header small {color:#81f5d9}
+.theme-clinic .btn:not(.ghost),.theme-clinic .filter.active {background:#116558;color:white}
+.theme-clinic .btn.ghost:not(.hero .btn) {color:#115b51;border-color:#116558}
+.theme-clinic .hamburger,.theme-clinic .lang {color:white}
+.theme-clinic .filter,.theme-clinic .metric b {color:#17594c}
+.theme-clinic .hero .btn.ghost:hover {color:#152b26}
+html:lang(ar) :is(.section-head h2,.story-title,.contact h2,.service h3,.card-body h3,.modal-copy h3) {font-family:var(--body);line-height:1.38;letter-spacing:normal}
+html:lang(ar) :is(.section-head h2,.story-title,.contact h2) {font-size:clamp(32px,4.35vw,70px)}
+html:lang(ar) :is(.card-body h3,.service h3) {font-size:24px}
+html:lang(ar) .modal-copy h3 {font-size:32px}
+.statement .wrap {align-items:center;gap:16px}
+.statement .wrap h2 {font-size:clamp(32px,8vw,120px);line-height:.95}
+.statement .round {flex-shrink:0}
+.modal .modal-content {max-height:90svh;overflow:auto}
+:is(h2,h3,.btn,.metric,.hero-description) {overflow-wrap:anywhere}
+@media(max-width:800px){
+  .hero .hero-grid {padding-block:110px 104px}
+  body .hero h1.reveal,body.theme-auto .hero h1.reveal {font-size:15vw}
+  .hero .hero-footer {bottom:24px;padding-inline-end:58px}
+  .hero-footer .scroll:before {display:none}
+  .hero-footer .scroll {font-size:9px}
+  .hero .hero-actions {gap:10px}
+  .hero .hero-actions .btn {font-size:14px;padding:13px 15px}
+  .statement .wrap h2 {font-size:9vw}
+  .statement .wrap .round {width:46px;height:46px;font-size:27px}
+  .contact h2,.story-title,.section-head h2 {font-size:12vw}
+  .modal .modal-copy {padding:24px}
+  .modal .modal-copy h3 {font-size:36px}
+  .filters .filter {padding:9px 14px}
+  .hero .hero-photo {background-image:linear-gradient(#05090d66,#05090d80),var(--hero)}
+}
+@media(max-width:370px){
+  .nav .brand-text small,.hero-footer .scroll {display:none}
+  .nav .brand-text {font-size:19px}
+  .nav .nav-right {gap:6px}
+}
+
+@media(max-width:800px){.nav{gap:8px}.nav .brand{min-width:0;gap:8px}.nav .brand-text{font-size:21px}}
